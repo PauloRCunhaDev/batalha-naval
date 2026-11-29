@@ -1,0 +1,1 @@
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"batalha-naval-412da","appId":"1:940293765910:android:002d28e7d911d6c43cee37","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"batalha-naval-412da","configurations":{"android":"1:940293765910:android:002d28e7d911d6c43cee37"}}}}}}

@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Regras de segurança do Cloud Firestore - Batalha Naval
+// Só usuários autenticados (login anônimo) acessam as salas.
+// Os navios de cada jogador (boards/{uid}) só podem ser lidos pelo dono.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{code} {
+      allow read: if request.auth != null;
+
+      // Só pode criar a sala como anfitrião de si mesmo.
+      allow create: if request.auth != null
+                    && request.resource.data.hostUid == request.auth.uid;
+
+      // Atualiza quem já é jogador da sala, ou quem está entrando
+      // como convidado em uma sala que ainda não tem convidado.
+      allow update: if request.auth != null && (
+                      request.auth.uid == resource.data.hostUid
+                   || request.auth.uid == resource.data.guestUid
+                   || (resource.data.guestUid == null
+                       && request.resource.data.guestUid == request.auth.uid));
+
+      match /shots/{id} {
+        allow read: if request.auth != null;
+        // O atirador cria o tiro em seu próprio nome.
+        allow create: if request.auth != null
+                      && request.resource.data.by == request.auth.uid;
+        // Só o DEFENSOR (quem não atirou) grava o resultado.
+        allow update: if request.auth != null
+                      && resource.data.by != request.auth.uid;
+      }
+
+      // Tabuleiro PRIVADO: só o dono lê e escreve.
+      match /boards/{uid} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
