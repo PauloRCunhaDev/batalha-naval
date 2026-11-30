@@ -1,7 +1,7 @@
 # Batalha Naval Multiplayer
 
-**Integrantes:** _<preencher nomes e RA>_
-**Disciplina:** Programação Mobile | **Turma:** _<preencher>_ | **Data:** _<preencher>_
+**Integrantes:** _Paulo Ricardo da Rocha Cunha, João Felipe Soares da Rocha, Murilo Pnatoja Carneiro, Vithor dos Santos Santa Rosa_
+**Disciplina:** Programação Mobile | **Turma:** _CC6MA_ | **Data:** _29/11/2026_
 
 ## 1. Descrição e regras
 
